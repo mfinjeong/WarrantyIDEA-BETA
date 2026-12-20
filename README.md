@@ -44,7 +44,15 @@ npm run typecheck
 npm run test:browser
 ```
 
-`npm test` menguji batas arsitektur frontend-only. Suite browser membangun ekspor lalu menguji preview statis, bukan server development. Instal browser sekali dengan `npx playwright install chromium` bila belum tersedia. Untuk preview yang sudah berjalan, gunakan `UI_QA_URL` atau `PLAYWRIGHT_BASE_URL`; konfigurasi tidak memulai server lokal ketika override diberikan.
+`npm test` menguji batas arsitektur frontend-only. Jika Chromium belum tersedia, jalankan `npx playwright install chromium` sebelum `npm run test:browser`. Perintah tes ini membangun `out/` dan menjalankan preview statis secara otomatis.
+
+Untuk menguji preview yang sudah berjalan tanpa membangun ulang, jalankan:
+
+```sh
+UI_QA_URL=http://127.0.0.1:3002 npx playwright test
+```
+
+Ganti URL sesuai target pengujian. `PLAYWRIGHT_BASE_URL` juga didukung.
 
 ## Struktur
 
